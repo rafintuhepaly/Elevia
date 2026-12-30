@@ -506,14 +506,35 @@
 
     // Modal Logic
     const modal = document.getElementById('projectModal');
-    function openModal(index) {
+function openModal(index) {
       const p = projects[index];
-      document.getElementById('modalImg').src = p.img;
-      document.getElementById('modalBadge').textContent = p.category;
-      document.getElementById('modalTitle').textContent = p.title;
-      document.getElementById('modalLocation').textContent = p.location;
-      document.getElementById('modalDesc').textContent = p.desc;
-      document.getElementById('modalCta').href = 'https://wa.me/62811114896?text=' + encodeURIComponent('Halo Elevia Group, saya ingin info detail tentang ' + p.title);
+      const modalImg = document.getElementById('modalImg');
+      const modalBadge = document.getElementById('modalBadge');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalLocation = document.getElementById('modalLocation');
+      const modalDesc = document.getElementById('modalDesc');
+      const modalCta = document.getElementById('modalCta');
+
+      modalImg.src = p.img;
+      modalBadge.textContent = p.category;
+      modalTitle.textContent = p.title;
+      modalLocation.textContent = p.location;
+      modalDesc.textContent = p.desc;
+
+      if (p.soldOut) {
+        modalImg.className = 'w-full h-56 object-cover grayscale opacity-70';
+        modalBadge.className = 'inline-block px-3 py-1 rounded-full bg-gray-500 text-white text-xs font-semibold';
+        modalCta.textContent = 'Sold Out';
+        modalCta.removeAttribute('href');
+        modalCta.className = 'inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-gray-400 text-white text-sm font-semibold cursor-not-allowed';
+      } else {
+        modalImg.className = 'w-full h-56 object-cover';
+        modalBadge.className = 'inline-block px-3 py-1 rounded-full bg-gold text-white text-xs font-semibold';
+        modalCta.textContent = 'Contact Our Sales';
+        modalCta.href = 'https://wa.me/628111114896?text=' + encodeURIComponent('Halo Elevia Group, saya ingin info detail tentang ' + p.title);
+        modalCta.className = 'inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-gold hover:bg-gold-dark text-white text-sm font-semibold transition';
+      }
+
       modal.showModal();
     }
     function closeModal() {
